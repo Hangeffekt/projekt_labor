@@ -69,35 +69,53 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET') {
     <input type="submit" name="eanbtn" value="Keresés">
 </form>
 
-<form method="post">
-    <label for="ean">Márka:</label>
-    <label for="ean">Név:</label>
-    <label for="ean">Ár:</label>
-    <input type="submit" name="searchbtn" value="Keresés">
-</form>
+<?php if ($products_list): ?>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Termék</th>
+                <th>Nettó ár</th>
+                <th>Eladási ár</th>
+                <th>Mennyiség</th>
+                <th>Műveletek</th>
+            </tr>
+        </thead>
+        <tbody>
+            <?php foreach ($products_list as $product): ?>
+                <?php $formId = 'product-form-' . (int) $product['id']; ?>
+                <?php $isPending = ($product['status'] === 'PENDING'); ?>
+                <tr>
+                    <td>
+                        <?= htmlspecialchars($product['brand_name'] . ' ' . $product['product_name'], ENT_QUOTES, 'UTF-8') ?>
+                    </td>
 
-<?php if($products_list):?>
-    <?php foreach($products_list as $product): ?>
-            <?= $product['brand_name'] ?> <?= $product['product_name'] ?>
-            <?php if($product['status'] == 'PENDING'): ?>
-                <form method="post">
-                    <input type="hidden" name="product_id" value="<?= $product['id'] ?>">
-                    Nettó ár
-                    <input type="number" value="<?= $product['net_price'] ?>" name="net_price" required>
-                    Eladási ár
-                    <input type="number" value="<?= $product['sale_price'] ?>" name="sale_price" required>
-                    Mennyiség
-                    <input type="number" value="<?= $product['qty'] ?>" name="qty" required>
-                    <input type="submit" name="modify" value="Módosít">
-                    <a href="index.php?page=edit_delivery&id=<?= $delivery['id'] ?>&delete_product=<?= $product['id'] ?>">Törlés</a>
-                </form>
-            <?php else: ?>
-                <?= $product['net_price'] ?>, 
-                <?= $product['sale_price'] ?>, 
-                <?= $product['qty'] ?>
-            <?php endif; ?>
-             <br>
-    <?php endforeach; ?>
+                    <?php if ($isPending): ?>
+                        <td>
+                            <input type="number" name="net_price" form="<?= $formId ?>" value="<?= (int) $product['net_price'] ?>" required>
+                        </td>
+                        <td>
+                            <input type="number" name="sale_price" form="<?= $formId ?>" value="<?= (int) $product['sale_price'] ?>" required>
+                        </td>
+                        <td>
+                            <input type="number" name="qty" form="<?= $formId ?>" value="<?= (int) $product['qty'] ?>" required>
+                        </td>
+                        <td>
+                            <form id="<?= $formId ?>" method="post" style="display:inline;">
+                                <input type="hidden" name="product_id" value="<?= (int) $product['id'] ?>">
+                                <button type="submit" name="modify" value="1">Módosít</button>
+                            </form>
+                            <a href="index.php?page=edit_delivery&amp;id=<?= (int) $delivery['id'] ?>&amp;delete_product=<?= (int) $product['id'] ?>">Törlés</a>
+                        </td>
+                    <?php else: ?>
+                        <td><?= (int) $product['net_price'] ?></td>
+                        <td><?= (int) $product['sale_price'] ?></td>
+                        <td><?= (int) $product['qty'] ?></td>
+                        <td>-</td>
+                    <?php endif; ?>
+                </tr>
+            <?php endforeach; ?>
+        </tbody>
+    </table>
 <?php else: ?>
     <p>Nem található termék.</p>
 <?php endif; ?>

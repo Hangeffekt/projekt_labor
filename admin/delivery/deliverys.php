@@ -46,20 +46,43 @@
 <a href="index.php?page=create_delivery">Új szállítmány létrehozása</a><br>
 <?php include("error.php"); ?>
 
-<?php if($deliverys):?>
-    <?php foreach($deliverys as $delivery): ?>
-        
-            <?= $delivery['id'] ?>
-            <?= $delivery['name'] ?>
-            <?= admin_status_label($delivery['status']) ?>
-            <?= $delivery['arriving_at'] ?>
-            <?= $delivery['created_at'] ?>
-            
-                <a href="index.php?page=edit_delivery&id=<?= $delivery['id'] ?>">Szerkesztés</a>
-                <?= $delivery['status'] == 'COMPLETED' || $delivery['status'] == 'STORNO' ? '' : '<a href="index.php?page=deliverys&delivery_close_id='.$delivery['id'].'">Lezárás</a>' ?>
-                <?= $delivery['status'] == 'STORNO' ? '' : ($delivery['status'] == 'COMPLETED' ? '<a href="index.php?page=deliverys&delivery_storno_id='.$delivery['id'].'">Storno</a>' : '<a href="index.php?page=deliverys&delivery_delete_id='.$delivery['id'].'">Törlés</a>') ?>
-            <br>
-    <?php endforeach; ?>
+<?php if ($deliverys): ?>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Megnevezés</th>
+                <th>Státusz</th>
+                <th>Érkezés</th>
+                <th>Létrehozva</th>
+                <th>Műveletek</th>
+            </tr>
+        </thead>
+        <tbody>
+            <?php foreach ($deliverys as $delivery): ?>
+                <tr>
+                    <td><?= (int) $delivery['id'] ?></td>
+                    <td><?= htmlspecialchars($delivery['name'], ENT_QUOTES, 'UTF-8') ?></td>
+                    <td><?= admin_status_label($delivery['status']) ?></td>
+                    <td><?= htmlspecialchars($delivery['arriving_at'], ENT_QUOTES, 'UTF-8') ?></td>
+                    <td><?= htmlspecialchars($delivery['created_at'], ENT_QUOTES, 'UTF-8') ?></td>
+                    <td>
+                        <a href="index.php?page=edit_delivery&amp;id=<?= (int) $delivery['id'] ?>">Szerkesztés</a>
+                        <br>
+                        <?php if ($delivery['status'] !== 'COMPLETED' && $delivery['status'] !== 'STORNO'): ?>
+                            <a href="index.php?page=deliverys&amp;delivery_close_id=<?= (int) $delivery['id'] ?>">Lezárás</a>
+                        <?php endif; ?>
+                        <br>
+                        <?php if ($delivery['status'] === 'COMPLETED'): ?>
+                            <a href="index.php?page=deliverys&amp;delivery_storno_id=<?= (int) $delivery['id'] ?>">Storno</a>
+                        <?php elseif ($delivery['status'] !== 'STORNO'): ?>
+                            <a href="index.php?page=deliverys&amp;delivery_delete_id=<?= (int) $delivery['id'] ?>">Törlés</a>
+                        <?php endif; ?>
+                    </td>
+                </tr>
+            <?php endforeach; ?>
+        </tbody>
+    </table>
 <?php else: ?>
     <p>Nem található szállítmány.</p>
 <?php endif; ?>

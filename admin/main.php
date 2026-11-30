@@ -24,7 +24,7 @@
             <tr>
                 <td><?= htmlspecialchars($order['id']); ?></td>
                 <td><?= htmlspecialchars($order['first_name'] . ' ' . $order['last_name']); ?></td>
-                <td><?= htmlspecialchars($order['total_amount']); ?></td>
+                <td><?= getTransactionTotal($order['id']) ?></td>
                 <td><?= htmlspecialchars(admin_status_label($order['status'])); ?></td>
                 <td><?= htmlspecialchars($order['created_at']); ?></td>
                 <td>

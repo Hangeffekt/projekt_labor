@@ -42,7 +42,7 @@ $items = $data["order_items"] ?? [];
 
     <h1>A(z) #<?= $order['id']; ?> rendelés adatai</h1>
     
-    <p><strong>Végösszeg:</strong> <?= $order['total_amount']; ?></p>
+    <p><strong>Végösszeg:</strong> <?= getTransactionTotal($order['id']) ?></p>
     <p><strong>Állapot:</strong> <?= admin_status_label($order['status']); ?></p>
     <p><strong>Létrehozás dátuma:</strong> <?= $order['created_at']; ?></p>
     <h2>Szállítási adatok</h2>
@@ -88,7 +88,7 @@ $items = $data["order_items"] ?? [];
                 <tr>
                     <td><?= $item['product_name']; ?></td>
                     <td><?= $item['qty']; ?></td>
-                    <td><?= $item['price']; ?></td>
+                    <td><?= $item['sale_price']; ?></td>
                 </tr>
             <?php endforeach; ?>
         </tbody>

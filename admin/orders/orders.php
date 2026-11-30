@@ -21,7 +21,7 @@
         <tr>
             <td><?= $order['id']; ?></td>
             <td><?= $order['first_name']; ?> <?= $order['last_name']; ?></td>
-            <td><?= $order['total_amount']; ?></td>
+            <td><?= getTransactionTotal($order['id']) ?></td>
             <td><?= admin_status_label($order['status']); ?></td>
             <td><?= $order['created_at']; ?></td>
             <td>

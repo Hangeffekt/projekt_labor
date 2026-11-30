@@ -387,6 +387,20 @@ function orders(){
     return $data;
 }
 
+function getTransactionTotal($innerTableId) {
+    global $conn;
+
+        $sql = $conn->prepare("
+            SELECT SUM(qty * net_price) AS total
+            FROM transactions
+            WHERE inner_table_id = :inner_table_id
+        ");
+        $sql->execute([
+            'inner_table_id' => $innerTableId
+        ]);
+    return $sql->fetchColumn();
+}
+
 function edit_order($id) {
     global $conn;
     $data = [];
@@ -400,9 +414,9 @@ function edit_order($id) {
     $sql->execute(["id" => $id]);
     $data["order"] = $sql->fetch(PDO::FETCH_ASSOC);
 
-    $sql_items = $conn->prepare("SELECT oi.*, p.product_name FROM order_items oi
+    $sql_items = $conn->prepare("SELECT oi.*, p.product_name FROM transactions oi
     LEFT JOIN products p ON oi.product_id = p.id
-    WHERE oi.order_id = :id");
+    WHERE oi.inner_table_id = :id");
 
     $sql_items->execute(["id" => $id]);
     $data["order_items"] = $sql_items->fetchAll(PDO::FETCH_ASSOC);

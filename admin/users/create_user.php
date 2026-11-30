@@ -25,7 +25,7 @@ if(isset($_POST["create_user"])){
     $tax_number = preg_replace('/[^0-9]/', '', $tax_number);
 
     if($tax_number != ""){
-        if(check_tax_number(['tax_number' => $tax_number], 0) > 0){
+        if(check_tax_number(['tax_number' => $tax_number], 0)['db'] > 0){
             $errors[] = "Ez az adószám már használatban van.";
         }
     }
