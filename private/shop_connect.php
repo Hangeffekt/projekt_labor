@@ -8,6 +8,9 @@ try {
 }
 
 function load_page_file($page) {
+    if ($page === 'success') {
+        return dirname(__DIR__) . DIRECTORY_SEPARATOR . 'success.php';
+    }
     if ($page === 'search' || $page === 'faq') {
         return dirname(__DIR__) . DIRECTORY_SEPARATOR . $page . '.php';
     }
