@@ -10,6 +10,9 @@ try {
 }
 
 function load_page_file($page) {
+    if ($page === 'search' || $page === 'faq') {
+        return dirname(__DIR__) . DIRECTORY_SEPARATOR . $page . '.php';
+    }
     if(str_contains($page, 'main')) {
         return __DIR__ . "\..\\" . $page . ".php";
     }
@@ -161,4 +164,30 @@ function save_cart_data($cart_data, $delivery_data){
                         'qty' => $cart["quantity"],
                         'sale_price' => $cart["price"]]);
     }
+}
+
+/**
+ * Search visible products by product name or brand.
+ * Uses bound parameters so user input is never interpolated into SQL.
+ */
+function search_products($term) {
+    global $conn;
+    $term = trim((string)$term);
+    if ($term === '') {
+        return [];
+    }
+
+    $sql = $conn->prepare("SELECT p.*, b.name AS brand_name, t.value AS tax_value
+        FROM products p
+        LEFT JOIN brands b ON p.brand_id = b.id
+        LEFT JOIN taxes t ON p.tax_id = t.id
+        WHERE p.visible = 1
+          AND (p.product_name LIKE :name_term OR b.name LIKE :brand_term OR p.ean LIKE :exact)
+        ORDER BY p.product_name ASC");
+    $sql->execute([
+        'name_term' => '%' . $term . '%',
+        'brand_term' => '%' . $term . '%',
+        'exact' => $term
+    ]);
+    return $sql->fetchAll(PDO::FETCH_ASSOC);
 }

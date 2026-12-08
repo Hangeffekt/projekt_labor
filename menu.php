@@ -1,4 +1,8 @@
 
+<?php
+$headerCartItems = $_SESSION['cart_data']['cart'] ?? [];
+$headerCartCount = array_sum(array_map(static fn($item) => (int)($item['quantity'] ?? 0), $headerCartItems));
+?>
 <header class="site-header">
     <a href="index.php?page=main" class="navbar-brand site-logo">
         <span class="theme-logo" role="img" aria-label="Webshop logo"></span>
@@ -15,10 +19,9 @@
                         aria-label="Beállítások">
                     <i class="bi bi-gear"></i>
                 </button>
-                <button class="profile-button"
-                        type="button"
-                        aria-label="Profil">
+                <button class="profile-button" type="button" aria-label="Belépés">
                     <i class="bi bi-person-circle"></i>
+                    <span>Belépés</span>
                 </button>
             </div>
         </div>
@@ -38,8 +41,12 @@
                 </form>
             </div>
 
-            <a href="index.php?page=cart" class="cart-button">
-                <span class="cart-icon"><i class="bi bi-cart"></i></span>Kosár
+            <a href="index.php?page=cart" class="cart-button" id="headerCartButton">
+                <span class="cart-icon"><i class="bi bi-cart"></i>
+                    <?php if ($headerCartCount > 0): ?>
+                        <span class="cart-count" aria-label="<?= $headerCartCount ?> termék a kosárban"><?= $headerCartCount ?></span>
+                    <?php endif; ?>
+                </span>Kosár
             </a>
         </div>
     </div>
@@ -47,7 +54,7 @@
 
 <div class="offcanvas offcanvas-start" tabindex="-1" id="categoryMenu">
     <div class="offcanvas-header">
-        <img src="assets/logo.png" alt="Webshop logo" class="offcanvas-logo">
+        <span class="offcanvas-theme-logo" role="img" aria-label="Webshop logo"></span>
         <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Bezárás"></button>
     </div>
 
