@@ -1,4 +1,4 @@
-﻿:root {
+:root {
     --brand-primary: #19d858;
     --brand-hover: #12b947;
     --brand-dark: #19b94d;
@@ -2942,7 +2942,6 @@ body {
     }
 }
 
-/* Advanced settings, cat picker and custom palettes */
 .cat-toggle-row small {
     display: block;
     margin-top: 4px;
@@ -3062,7 +3061,7 @@ body {
     .custom-theme-delete:hover {
         text-decoration: underline;
     }
-/* Search dropdown */
+
 .search-form {
     position: relative;
 }
@@ -3102,7 +3101,7 @@ body {
         color: var(--brand-deep);
         font-weight: 600;
     }
-/* A cart-shaped ghost rises into the fixed header cart icon. */
+
 .cart-flying-ghost {
     position: fixed;
     z-index: 2000;
@@ -3111,4 +3110,356 @@ body {
     pointer-events: none;
     transition: transform .72s cubic-bezier(.2,.8,.25,1), opacity .72s ease;
     filter: drop-shadow(0 2px 3px #0003);
+}
+
+
+/* Unified settings modal */
+#settingsModal .modal-dialog {
+    max-width: 920px;
+    padding: 16px;
+}
+#settingsModal .modal-content {
+    min-height: 0;
+    overflow: hidden;
+    border: 1px solid #e8ece9;
+    border-radius: 18px;
+    background: #fff;
+    box-shadow: 0 22px 70px rgba(20, 45, 30, .18);
+}
+#settingsModal .modal-header {
+    padding: 24px 28px 18px;
+    border-bottom: 1px solid #edf0ed;
+}
+#settingsModal .modal-title {
+    color: #202a23;
+    font-size: 21px;
+    font-weight: 700;
+}
+#settingsModal .modal-body {
+    padding: 22px 28px 28px;
+    background: #fff;
+}
+#settingsModal .settings-layout {
+    display: flex;
+    min-height: 390px;
+    gap: 24px;
+    background: #fff;
+}
+#settingsModal .settings-sidebar {
+    width: 190px;
+    flex: 0 0 190px;
+    padding: 0 18px 0 0;
+    border-right: 1px solid #edf0ed;
+    background: #fff;
+}
+#settingsModal .settings-sidebar .nav {
+    gap: 6px;
+}
+#settingsModal .settings-sidebar .nav-link {
+    width: 100%;
+    margin: 0;
+    padding: 11px 14px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    background: transparent;
+    color: #566159;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: left;
+    transition: background .18s ease, color .18s ease, border-color .18s ease;
+}
+#settingsModal .settings-sidebar .nav-link:hover {
+    border-color: #e7eee8;
+    background: #f7faf7;
+    color: var(--brand-deep);
+}
+#settingsModal .settings-sidebar .nav-link.active {
+    border-color: color-mix(in srgb, var(--brand-primary) 24%, white);
+    background: var(--brand-soft);
+    color: var(--brand-deep);
+}
+#settingsModal .settings-content {
+    min-width: 0;
+    flex: 1;
+    padding: 2px 0 0;
+    background: #fff;
+}
+#settingsModal .tab-content,
+#settingsModal .tab-pane {
+    background: #fff;
+}
+#settingsModal .tab-pane h5 {
+    margin: 0 0 8px;
+    color: #202a23;
+    font-size: 18px;
+    font-weight: 700;
+}
+#settingsModal .tab-pane > p {
+    margin: 0 0 20px;
+    color: #778078 !important;
+    font-size: 13px;
+}
+#settingsModal .cat-toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    width: 100%;
+    max-width: 100%;
+    margin: 18px 0 0;
+    padding: 16px 18px;
+    border: 1px solid #e7ece8;
+    border-radius: 12px;
+    background: #fbfcfb;
+    color: #29332c;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    transition: border-color .18s ease, background .18s ease;
+}
+#settingsModal .cat-toggle-row:hover {
+    border-color: color-mix(in srgb, var(--brand-primary) 45%, white);
+    background: #fff;
+}
+#settingsModal .cat-toggle-row small {
+    color: #788179;
+    font-size: 12px;
+    line-height: 1.5;
+}
+#settingsModal .cat-toggle-row input[type="checkbox"] {
+    appearance: none;
+    -webkit-appearance: none;
+    position: relative;
+    flex: 0 0 44px;
+    width: 44px;
+    height: 25px;
+    margin: 0;
+    border: 0;
+    border-radius: 999px;
+    background: #cbd2cc;
+    cursor: pointer;
+    transition: background .2s ease;
+}
+#settingsModal .cat-toggle-row input[type="checkbox"]::after {
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 19px;
+    height: 19px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 1px 3px #0002;
+    content: "";
+    transition: transform .2s ease;
+}
+#settingsModal .cat-toggle-row input[type="checkbox"]:checked {
+    background: var(--brand-primary);
+}
+#settingsModal .cat-toggle-row input[type="checkbox"]:checked::after {
+    transform: translateX(19px);
+}
+#settingsModal .cat-toggle-row input[type="checkbox"]:focus-visible,
+#settingsModal button:focus-visible,
+#settingsModal input:focus-visible {
+    outline: 3px solid color-mix(in srgb, var(--brand-primary) 28%, transparent);
+    outline-offset: 2px;
+}
+#settingsModal .cat-choices {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(112px, 1fr));
+    gap: 12px;
+    margin: 18px 0;
+}
+#settingsModal .cat-choices label,
+#settingsModal .cat-custom-choice {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-width: 0;
+    margin: 0;
+    padding: 12px;
+    border: 1px solid #e7ece8;
+    border-radius: 12px;
+    background: #fbfcfb;
+    color: #39443c;
+    cursor: pointer;
+    font-size: 13px;
+    transition: border-color .18s ease, background .18s ease;
+}
+#settingsModal .cat-choices label:has(input:checked),
+#settingsModal .cat-custom-choice:has(input:checked) {
+    border-color: var(--brand-primary);
+    background: var(--brand-soft);
+}
+#settingsModal .cat-choices img,
+#settingsModal .cat-custom-choice img {
+    width: 88px;
+    height: 88px;
+    object-fit: contain;
+}
+#settingsModal .cat-choices input,
+#settingsModal .cat-custom-choice input {
+    accent-color: var(--brand-primary);
+}
+#settingsModal .cat-upload-form {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    max-width: 100%;
+    padding: 16px;
+    border: 1px solid #e7ece8;
+    border-radius: 12px;
+    background: #fbfcfb;
+}
+#settingsModal .cat-upload-form > label {
+    flex-basis: 100%;
+    margin: 0;
+    color: #29332c;
+    font-size: 13px;
+    font-weight: 600;
+}
+#settingsModal .cat-upload-form input[type="file"] {
+    min-width: 0;
+    max-width: 100%;
+    color: #68736b;
+    font-size: 12px;
+}
+#settingsModal .cat-upload-form small {
+    flex-basis: 100%;
+    color: #788179;
+    font-size: 12px;
+}
+#settingsModal .theme-options {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+    gap: 12px;
+    margin-top: 18px;
+}
+#settingsModal .theme-option {
+    min-height: 112px;
+    gap: 10px;
+    padding: 14px 10px;
+    border: 1px solid #e7ece8;
+    border-radius: 12px;
+    background: #fbfcfb;
+    color: #39443c;
+    font-size: 13px;
+    font-weight: 600;
+    transition: border-color .18s ease, background .18s ease, transform .18s ease;
+}
+#settingsModal .theme-option:hover {
+    transform: translateY(-2px);
+    border-color: color-mix(in srgb, var(--brand-primary) 55%, white);
+    background: #fff;
+}
+#settingsModal .theme-option.active {
+    border: 2px solid var(--brand-primary);
+    padding: 13px 9px;
+    background: var(--brand-soft);
+    color: var(--brand-deep);
+}
+#settingsModal .theme-color {
+    width: 38px;
+    height: 38px;
+}
+#settingsModal .custom-theme-tools {
+    margin-top: 22px;
+    padding-top: 18px;
+    border-top: 1px solid #edf0ed;
+}
+#settingsModal .custom-theme-tools h6 {
+    margin-bottom: 12px;
+    color: #29332c;
+    font-size: 14px;
+    font-weight: 700;
+}
+#settingsModal .custom-color-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    max-width: 460px;
+}
+#settingsModal .custom-color-row input {
+    min-width: 150px;
+    flex: 1;
+    padding: 9px 12px;
+    border: 1px solid #dfe6e0;
+    border-radius: 9px;
+    background: #fff;
+    color: #29332c;
+}
+#settingsModal .custom-theme-list {
+    margin-top: 12px;
+}
+#settingsModal .custom-theme-item {
+    justify-content: space-between;
+    padding: 10px 12px;
+    border: 1px solid #e7ece8;
+    border-radius: 10px;
+    background: #fbfcfb;
+}
+#settingsModal .custom-theme-delete {
+    padding: 5px 8px;
+    border-radius: 7px;
+    color: #b43b3b;
+}
+#settingsModal .custom-theme-delete:hover {
+    background: #fff0f0;
+    text-decoration: none;
+}
+#settingsModal .btn-primary {
+    border-color: var(--brand-deep);
+    border-radius: 9px;
+    background: var(--brand-deep);
+    font-weight: 600;
+}
+#settingsModal .btn-primary:hover {
+    border-color: var(--brand-deeper);
+    background: var(--brand-deeper);
+}
+
+/* Keep the header action row on the same right edge as the cart row. */
+.header-top {
+    padding-right: 25px;
+}
+.header-actions {
+    margin-right: 0;
+}
+
+@media (max-width: 700px) {
+    #settingsModal .modal-dialog {
+        margin: 8px;
+        padding: 0;
+    }
+    #settingsModal .modal-header {
+        padding: 18px 18px 14px;
+    }
+    #settingsModal .modal-body {
+        padding: 16px 18px 20px;
+    }
+    #settingsModal .settings-layout {
+        min-height: 0;
+        flex-direction: column;
+        gap: 16px;
+    }
+    #settingsModal .settings-sidebar {
+        width: 100%;
+        flex: 0 0 auto;
+        padding: 0 0 12px;
+        border-right: 0;
+        border-bottom: 1px solid #edf0ed;
+    }
+    #settingsModal .settings-sidebar .nav {
+        flex-direction: row !important;
+        flex-wrap: wrap;
+    }
+    #settingsModal .settings-sidebar .nav-link {
+        width: auto;
+        padding: 9px 12px;
+    }
+    #settingsModal .settings-content {
+        padding: 0;
+    }
 }

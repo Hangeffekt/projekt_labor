@@ -1,10 +1,8 @@
-
 <?php
 ob_start();
 session_start();
 require_once "private/shop_connect.php";
 
-// A single replaceable PNG decoration; only validated PNG uploads are accepted.
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['upload_cat_png'])) {
     if (!empty($_FILES['cat_png']['tmp_name']) && is_uploaded_file($_FILES['cat_png']['tmp_name'])) {
         $imageInfo = @getimagesize($_FILES['cat_png']['tmp_name']);
@@ -16,7 +14,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['upload_cat_png'])) {
     exit;
 }
 
-// Lightweight JSON endpoint used by the live search dropdown.
 if (isset($_GET['ajax_search'])) {
     header('Content-Type: application/json; charset=utf-8');
     $matches = array_slice(search_products((string)($_GET['q'] ?? '')), 0, 3);
@@ -228,8 +225,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' and isset($_POST['add_to_cart'])) {
                 const id='custom-'+Date.now(); custom.push({id,hex,name:hex.toUpperCase()}); localStorage.setItem('shopCustomThemes',JSON.stringify(custom)); applyTheme(id); hexInput.value='';
             });
 
-            // Browser-download-style cart ghost starts just below the header cart
-            // and travels a short distance upward into the original cart icon.
             if (new URLSearchParams(window.location.search).get('success') === '4') {
                 const target = document.querySelector('#headerCartButton .cart-icon');
                 if (target) {
@@ -257,7 +252,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' and isset($_POST['add_to_cart'])) {
                 }
             }
 
-            // Live top-three product suggestions.
             const searchInput=document.querySelector('.search-input');
             const searchForm=document.querySelector('.search-form');
             if(searchInput && searchForm){

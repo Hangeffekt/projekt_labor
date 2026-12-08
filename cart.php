@@ -72,9 +72,6 @@
                 ?>
 
                     <div class="cart-item">
-
-                        <!-- IMAGE -->
-
                         <a
                             href="index.php?page=product&id=<?= $product['id'] ?>"
                             class="cart-item-image"

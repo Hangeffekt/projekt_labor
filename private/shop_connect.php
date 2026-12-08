@@ -2,9 +2,7 @@
 require_once "config.php";
 try {
   $conn = new PDO("mysql:host=".DB_HOST.";dbname=".DB_NAME, DB_USER);
-  // set the PDO error mode to exception
   $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-  //echo "Connected successfully";
 } catch(PDOException $e) {
   echo "Connection failed: " . $e->getMessage();
 }
@@ -166,10 +164,6 @@ function save_cart_data($cart_data, $delivery_data){
     }
 }
 
-/**
- * Search visible products by product name or brand.
- * Uses bound parameters so user input is never interpolated into SQL.
- */
 function search_products($term) {
     global $conn;
     $term = trim((string)$term);
